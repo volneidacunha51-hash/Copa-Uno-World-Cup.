@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copa Uno World Cup</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+margin:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th,td{
+border:1px solid white;
+padding:10px;
+}
+
+input{
+width:50px;
+text-align:center;
+}
+
+button{
+padding:10px;
+margin:5px;
+font-size:16px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Copa Uno World Cup</h1>
+
+<h2>Classificação</h2>
+
+<table id="tabela">
+
+<tr>
+<th>Jogador</th>
+<th>Pontos</th>
+</tr>
+
+<tr>
+<td>Michael</td>
+<td id="pmichael">0</td>
+</tr>
+
+<tr>
+<td>Neguinho</td>
+<td id="pneguinho">0</td>
+</tr>
+
+<tr>
+<td>Davi</td>
+<td id="pdavi">0</td>
+</tr>
+
+</table>
+
+<h2>Partidas</h2>
+
+<div id="partidas"></div>
+
+<button onclick="calcular()">
+Calcular Classificação
+</button>
+
+<h2>Fase Final</h2>
+
+<div id="fase"></div>
+
+<script>
+
+let jogos=[
+["Volnei","Davi"],
+["Volnei","Maicon"],
+["Davi","Maicon"],
+["Volnei","Davi"],
+["Volnei","Maicon"],
+["Davi","Maicon"]
+];
+
+let html="";
+
+for(let i=0;i<jogos.length;i++){
+
+html+=`
+<p>
+
+${jogos[i][0]}
+
+<input id="a${i}" type="number" min="0">
+
+x
+
+<input id="b${i}" type="number" min="0">
+
+${jogos[i][1]}
+
+</p>
+`;
+
+}
+
+document.getElementById("partidas").innerHTML=html;
+
+function calcular(){
+
+let pontos={
+Volnei:0,
+Davi:0,
+Maicon:0
+};
+
+for(let i=0;i<jogos.length;i++){
+
+let a=parseInt(document.getElementById("a"+i).value)||0;
+
+let b=parseInt(document.getElementById("b"+i).value)||0;
+
+let j1=jogos[i][0];
+
+let j2=jogos[i][1];
+
+if(a>b){
+
+pontos[j1]+=3;
+
+}
+
+else if(b>a){
+
+pontos[j2]+=3;
+
+}
+
+else{
+
+pontos[j1]+=1;
+pontos[j2]+=1;
+
+}
+
+}
+
+document.getElementById("pVolnei").innerHTML=pontos.Volnei;
+document.getElementById("pDavi").innerHTML=pontos.Davi;
+document.getElementById("pMaicon").innerHTML=pontos.Maicon;
+
+let ordem=[
+["Volnei",pontos.Volnei],
+["Davi",pontos.Davi],
+["Maicon",pontos.Maicon]
+];
+
+ordem.sort((a,b)=>b[1]-a[1]);
+
+document.getElementById("fase").innerHTML=`
+
+<h3>Finalista direto</h3>
+
+${ordem[0][0]}
+
+<h3>Semifinal</h3>
+
+${ordem[1][0]} x ${ordem[2][0]}
+
+<p>
+
+Quem vencer enfrenta
+<b>${ordem[0][0]}</b>
+na Final.
+
+</p>
+
+<p>
+
+Quem perder a Final disputa o 2º e 3º lugar contra quem perdeu a Semifinal.
+
+</p>
+
+`;
+
+}
+
+</script>
+
+</body>
+
+</html>
